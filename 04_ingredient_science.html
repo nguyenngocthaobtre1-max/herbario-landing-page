@@ -1,0 +1,164 @@
+<style>
+    .science-section {
+        padding: 100px 5%;
+        background-color: var(--bg-cream);
+        text-align: center;
+        position: relative;
+    }
+
+    .science-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .science-header p {
+        max-width: 600px;
+        margin: 0 auto 50px;
+        color: #666;
+    }
+
+    .lab-container {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Ảnh trung tâm (Mặt cắt rễ tóc / Thành phần thảo mộc) */
+    .botanical-image {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 50%;
+        box-shadow: 0 20px 50px rgba(42, 90, 59, 0.1);
+    }
+
+    /* Các điểm chạm tương tác (Hotspots) */
+    .hotspot {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: var(--action-orange);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 0 0 0 rgba(213, 137, 54, 0.7);
+        animation: pulse-ring 2s infinite;
+        transition: transform 0.3s ease;
+        z-index: 10;
+    }
+
+    .hotspot:hover {
+        transform: scale(1.2);
+    }
+
+    /* Vị trí giả định của các hotspot trên ảnh */
+    .hs-1 { top: 20%; left: 25%; }
+    .hs-2 { top: 50%; right: 15%; }
+    .hs-3 { bottom: 25%; left: 35%; }
+    .hs-4 { top: 15%; right: 35%; }
+
+    @keyframes pulse-ring {
+        0% { box-shadow: 0 0 0 0 rgba(213, 137, 54, 0.7); }
+        70% { box-shadow: 0 0 0 15px rgba(213, 137, 54, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(213, 137, 54, 0); }
+    }
+
+    /* Hộp thoại thông tin (Tooltip / Info Box) */
+    .info-panel {
+        margin-top: 40px;
+        padding: 30px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-left: 5px solid var(--brand-green);
+        transition: all 0.3s ease;
+    }
+
+    .info-title {
+        color: var(--brand-green);
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .info-desc {
+        color: var(--text-brown);
+        font-size: 1rem;
+    }
+
+    /* Responsive cho mobile */
+    @media (max-width: 768px) {
+        .hotspot { width: 25px; height: 25px; font-size: 12px; }
+    }
+</style>
+
+<section class="science-section" id="science">
+    <div class="science-header">
+        <h2>Phòng Thí Nghiệm Thực Vật</h2>
+        <p>Khám phá công thức độc quyền kết hợp tinh hoa thảo mộc dân gian và hoạt chất sinh học tiên tiến. Hãy nhấp vào các điểm sáng để xem chi tiết.</p>
+    </div>
+
+    <div class="lab-container">
+        <img src="https://via.placeholder.com/500x500.png?text=Hinh+Anh+Re+Toc+Va+Thao+Moc" alt="Mặt cắt rễ tóc và dưỡng chất" class="botanical-image">
+        
+        <div class="hotspot hs-1" onclick="showInfo(1)">+</div>
+        <div class="hotspot hs-2" onclick="showInfo(2)">+</div>
+        <div class="hotspot hs-3" onclick="showInfo(3)">+</div>
+        <div class="hotspot hs-4" onclick="showInfo(4)">+</div>
+    </div>
+
+    <div class="info-panel" id="ingredient-info">
+        <h3 class="info-title" id="info-title">Nhấp vào một điểm sáng 👆</h3>
+        <p class="info-desc" id="info-desc">Khám phá sức mạnh của từng thành phần nuôi dưỡng nang tóc từ sâu bên trong.</p>
+    </div>
+</section>
+
+<script>
+    // Dữ liệu các thành phần (Được lấy từ bản báo cáo chiến lược)
+    const ingredientData = {
+        1: {
+            title: "Tinh Dầu Vỏ Bưởi & Cam tự nhiên",
+            desc: "Chứa hàm lượng Vitamin C khổng lồ giúp chống oxy hóa, kích thích lưu thông máu mao mạch, giải phóng các hóa chất bám trụ trên nang tóc, mang lại hương thơm thư giãn."
+        },
+        2: {
+            title: "Chiết xuất Bồ Kết (Flavonozit & Saponaretin)",
+            desc: "Các hoạt chất vàng trong dân gian giúp nuôi dưỡng sợi tóc từ gốc, duy trì độ óng ả và giảm thiểu lượng tóc gãy rụng mỗi ngày."
+        },
+        3: {
+            title: "Vitamin B5 (Panthenol & Betaine)",
+            desc: "Thẩm thấu sâu, cải thiện độ đàn hồi của lõi tóc, cung cấp màng chắn dưỡng ẩm mà tuyệt đối không gây bết dính bề mặt."
+        },
+        4: {
+            title: "Phức hợp Xylitol & Tảo nâu Pelvetia",
+            desc: "Cân bằng hệ vi sinh da đầu, duy trì độ ẩm lý tưởng tạo môi trường hoàn hảo cho nang tóc phát triển."
+        }
+    };
+
+    function showInfo(id) {
+        const titleEl = document.getElementById('info-title');
+        const descEl = document.getElementById('info-desc');
+        const panelEl = document.getElementById('ingredient-info');
+        
+        // Hiệu ứng mờ nháy nhẹ khi đổi nội dung
+        panelEl.style.opacity = 0;
+        
+        setTimeout(() => {
+            titleEl.innerText = ingredientData[id].title;
+            descEl.innerText = ingredientData[id].desc;
+            panelEl.style.opacity = 1;
+        }, 200);
+    }
+</script>

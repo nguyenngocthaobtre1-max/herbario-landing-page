@@ -1,0 +1,119 @@
+<style>
+    .desire-section {
+        padding: 80px 5%;
+        background-color: #fff;
+        text-align: center;
+    }
+
+    .desire-section h2 {
+        font-size: 2.2rem;
+        color: var(--brand-green);
+        margin-bottom: 20px;
+    }
+
+    .desire-desc {
+        max-width: 600px;
+        margin: 0 auto 40px;
+        color: var(--text-brown);
+        font-size: 1.1rem;
+    }
+
+    /* Vùng chứa Thanh trượt Before/After */
+    .slider-container {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        height: 450px;
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .img-background {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: #eee;
+        /* Chỗ này thay bằng ảnh TÓC ĐẸP (AFTER) */
+        background-image: url('https://via.placeholder.com/800x450/2A5A3B/ffffff?text=Anh+Sau+Khi+Dung+(After)');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .img-foreground {
+        position: absolute;
+        top: 0; left: 0;
+        width: 50%; height: 100%;
+        background-color: #ccc;
+        /* Chỗ này thay bằng ảnh TÓC THƯA (BEFORE) */
+        background-image: url('https://via.placeholder.com/800x450/cccccc/333333?text=Anh+Truoc+Khi+Dung+(Before)');
+        background-size: cover;
+        background-position: left center;
+        border-right: 3px solid white;
+        transition: width 0.1s;
+    }
+
+    /* Nút kéo (Slider handle) */
+    .slider-handle {
+        position: absolute;
+        top: 0; left: 0; bottom: 0; width: 100%;
+        margin: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        cursor: ew-resize;
+        z-index: 10;
+    }
+
+    .slider-handle::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 40px; height: 40px;
+        background: var(--action-orange);
+        border: 3px solid white;
+        border-radius: 50%;
+        cursor: ew-resize;
+        box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .label-before, .label-after {
+        position: absolute;
+        top: 20px;
+        padding: 5px 15px;
+        background: rgba(0,0,0,0.5);
+        color: white;
+        border-radius: 20px;
+        font-weight: bold;
+        z-index: 5;
+        pointer-events: none;
+    }
+    .label-before { left: 20px; }
+    .label-after { right: 20px; }
+</style>
+
+<section class="desire-section">
+    <h2>Trải Nghiệm Sự Hồi Sinh Diệu Kỳ</h2>
+    <p class="desire-desc">Thẩm thấu nhanh, không bết dính. Hiệu quả giảm gãy rụng và nuôi dưỡng tóc suôn mượt đã được hàng ngàn khách hàng kiểm chứng.</p>
+
+    <div class="slider-container">
+        <div class="img-background"></div>
+        <div class="img-foreground" id="img-foreground"></div>
+        <div class="label-before">Trước</div>
+        <div class="label-after">Sau</div>
+        
+        <input type="range" min="0" max="100" value="50" class="slider-handle" id="slider-handle">
+    </div>
+</section>
+
+<script>
+    // Logic kéo thanh trượt Before/After
+    const slider = document.getElementById('slider-handle');
+    const foregroundImg = document.getElementById('img-foreground');
+
+    slider.addEventListener('input', function(e) {
+        const sliderPos = e.target.value;
+        // Cập nhật chiều rộng của ảnh Trước (Before) theo vị trí thanh trượt
+        foregroundImg.style.width = `${sliderPos}%`;
+    });
+</script>

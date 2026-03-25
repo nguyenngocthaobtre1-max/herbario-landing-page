@@ -1,0 +1,177 @@
+<style>
+    .pricing-section {
+        padding: 80px 5%;
+        background-color: #EBF0E9; /* Rêu nhạt tạo sự dịu mắt */
+        text-align: center;
+    }
+
+    .pricing-title {
+        font-size: 2.2rem;
+        color: var(--brand-green);
+        margin-bottom: 10px;
+    }
+
+    /* Đồng hồ đếm ngược tạo sự khan hiếm */
+    .scarcity-alert {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 15px 20px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-bottom: 40px;
+        font-weight: 600;
+        border: 1px solid #ffeeba;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .countdown-timer {
+        color: #dc3545; /* Màu đỏ cảnh báo */
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-left: 10px;
+    }
+
+    /* Ma trận thẻ giá (Flexbox) */
+    .pricing-cards {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .price-card {
+        background: white;
+        padding: 40px 20px;
+        border-radius: 20px;
+        width: 300px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    .card-title { font-size: 1.3rem; margin-bottom: 15px; color: var(--text-brown); }
+    .card-price { font-size: 2rem; color: var(--brand-green); font-weight: bold; margin-bottom: 20px; }
+    .card-desc { font-size: 0.95rem; color: #666; margin-bottom: 30px; line-height: 1.6; }
+
+    /* Thẻ Nổi bật (Combo Khuyên dùng) */
+    .price-card.recommended {
+        transform: scale(1.1);
+        border: 2px solid var(--brand-green);
+        box-shadow: 0 20px 40px rgba(42, 90, 59, 0.2);
+        z-index: 2;
+    }
+
+    .ribbon {
+        position: absolute;
+        top: -15px; left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--action-orange);
+        color: white;
+        padding: 5px 20px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        white-space: nowrap;
+        box-shadow: 0 4px 10px rgba(213, 137, 54, 0.4);
+    }
+
+    .select-btn {
+        width: 100%;
+        background-color: var(--bg-cream);
+        color: var(--brand-green);
+        border: 1px solid var(--brand-green);
+        padding: 12px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .price-card.recommended .select-btn {
+        background-color: var(--brand-green);
+        color: white;
+    }
+
+    .select-btn:hover { background-color: var(--action-orange); color: white; border-color: var(--action-orange); }
+
+    @media (max-width: 768px) {
+        .price-card.recommended { transform: scale(1); border-width: 2px; }
+        .pricing-cards { flex-direction: column; gap: 40px; }
+    }
+</style>
+
+<section class="pricing-section" id="pricing">
+    <h2 class="pricing-title">Lựa Chọn Liệu Trình Phù Hợp</h2>
+    
+    <div class="scarcity-alert">
+        🎁 Tặng kèm Lược gỡ rối mini & Miễn phí vận chuyển cho 100 khách hàng đặt mua trong:
+        <span class="countdown-timer" id="timer">01:45:12</span>
+    </div>
+
+    <div class="pricing-cards">
+        <div class="price-card">
+            <h3 class="card-title">Cơ Bản (Dùng Thử)</h3>
+            <div class="card-price">185.000đ</div>
+            <div class="card-desc">
+                - 01 Nước xịt dưỡng vỏ bưởi bồ kết (100ml)<br>
+                - Phù hợp trải nghiệm thử độ thẩm thấu và mùi hương.
+            </div>
+            <button class="select-btn" onclick="selectPackage('Combo Cơ Bản')">CHỌN GÓI NÀY</button>
+        </div>
+
+        <div class="price-card recommended">
+            <div class="ribbon">BÁN CHẠY NHẤT - TIẾT KIỆM 20%</div>
+            <h3 class="card-title">Chăm Sóc Toàn Diện</h3>
+            <div class="card-price">399.000đ</div>
+            <div class="card-desc">
+                - 01 Xịt dưỡng vỏ bưởi bồ kết (100ml)<br>
+                - 01 Tinh chất Serum vỏ bưởi bồ kết<br>
+                - Kích thích mọc tóc nhanh, giảm rụng hiệu quả sau 2 tuần.
+            </div>
+            <button class="select-btn" onclick="selectPackage('Combo Toàn Diện')">CHỌN GÓI NÀY</button>
+        </div>
+
+        <div class="price-card">
+            <h3 class="card-title">Phục Hồi Tối Đa</h3>
+            <div class="card-price">750.000đ</div>
+            <div class="card-desc">
+                - Trọn bộ Gội, Xả, Xịt, Serum Herbario<br>
+                - Liệu trình trị liệu chuyên sâu cho tóc hư tổn nặng do hóa chất.
+            </div>
+            <button class="select-btn" onclick="selectPackage('Combo Phục Hồi')">CHỌN GÓI NÀY</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Logic Đồng hồ đếm ngược ảo (Tạo sức ép)
+    function startTimer(duration, display) {
+        var timer = duration, hours, minutes, seconds;
+        setInterval(function () {
+            hours = parseInt(timer / 3600, 10);
+            minutes = parseInt((timer % 3600) / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = hours + ":" + minutes + ":" + seconds;
+
+            if (--timer < 0) { timer = duration; } // Lặp lại khi hết giờ
+        }, 1000);
+    }
+    
+    // 1 giờ 45 phút 12 giây = 6312 giây
+    startTimer(6312, document.querySelector('#timer'));
+
+    // Hàm chọn gói sản phẩm và cuộn xuống form
+    function selectPackage(packageName) {
+        // Trong thực tế sẽ gán giá trị này vào ô Input ẩn trong Form
+        console.log("Đã chọn: " + packageName);
+        document.getElementById('checkoutForm').scrollIntoView({behavior: 'smooth'});
+    }
+</script>

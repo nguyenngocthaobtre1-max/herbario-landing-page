@@ -1,0 +1,172 @@
+<style>
+    .checkout-section {
+        padding: 80px 5% 120px; /* Padding bottom lớn để không bị che bởi Sticky Bar */
+        background-color: var(--bg-cream);
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .form-title { text-align: center; color: var(--brand-green); margin-bottom: 30px; font-size: 1.8rem; }
+
+    .input-group { margin-bottom: 20px; position: relative; }
+    
+    .input-group label {
+        display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-brown); font-size: 0.95rem;
+    }
+
+    .input-group input, .input-group textarea {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        background-color: #fafafa;
+        transition: border-color 0.3s;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+        outline: none;
+        border-color: var(--brand-green);
+        background-color: #fff;
+    }
+
+    .error-msg {
+        color: #dc3545; font-size: 0.85rem; margin-top: 5px; display: none;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 18px;
+        background-color: var(--action-orange);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(213, 137, 54, 0.4);
+        transition: transform 0.2s;
+    }
+
+    .btn-submit:hover { transform: translateY(-3px); }
+
+    /* Thanh Sticky Bottom Bar (Dành cho Mobile) */
+    .sticky-bottom-bar {
+        position: fixed;
+        bottom: 0; left: 0; width: 100%;
+        background-color: white;
+        padding: 15px 5%;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        transform: translateY(100%); /* Ẩn mặc định, hiển thị qua JS khi cuộn */
+        transition: transform 0.3s ease;
+    }
+
+    .sticky-bottom-bar.show { transform: translateY(0); }
+
+    .sticky-price { font-weight: bold; color: var(--brand-green); font-size: 1.1rem; }
+    .sticky-price span { display: block; font-size: 0.8rem; color: #666; font-weight: normal; }
+    
+    .btn-sticky {
+        background-color: var(--action-orange);
+        color: white; border: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer;
+    }
+
+    @media (min-width: 769px) { .sticky-bottom-bar { display: none !important; } }
+</style>
+
+<section class="checkout-section" id="checkoutForm">
+    <div class="form-container">
+        <h2 class="form-title">Thông Tin Nhận Hàng</h2>
+        
+        <form id="orderForm" onsubmit="return validateForm(event)">
+            <div class="input-group">
+                <label>Họ và tên *</label>
+                <input type="text" id="fullname" placeholder="Nhập đầy đủ họ tên">
+                <div class="error-msg" id="err-name">Họ tên không được chứa ký tự đặc biệt hoặc số.</div>
+            </div>
+
+            <div class="input-group">
+                <label>Số điện thoại *</label>
+                <input type="tel" id="phone" placeholder="Nhập số điện thoại 10 chữ số">
+                <div class="error-msg" id="err-phone">Vui lòng nhập đúng định dạng 10 chữ số.</div>
+            </div>
+
+            <div class="input-group">
+                <label>Địa chỉ nhận hàng *</label>
+                <textarea id="address" rows="3" placeholder="Số nhà, Tên đường, Phường/Xã, Quận/Huyện, Tỉnh/Thành phố"></textarea>
+                <div class="error-msg" id="err-address">Vui lòng nhập địa chỉ.</div>
+            </div>
+
+            <button type="submit" class="btn-submit">HOÀN TẤT ĐẶT HÀNG - HỒI SINH MÁI TÓC NGAY HÔM NAY</button>
+        </form>
+    </div>
+</section>
+
+<div class="sticky-bottom-bar" id="stickyBar">
+    <div class="sticky-price">
+        Combo Khuyên Dùng
+        <span>Chỉ từ 399.000đ</span>
+    </div>
+    <button class="btn-sticky" onclick="document.getElementById('checkoutForm').scrollIntoView({behavior: 'smooth'})">ĐẶT MUA NGAY</button>
+</div>
+
+<script>
+    // 1. Kiểm tra lỗi form trực tiếp (Real-time validation)
+    function validateForm(e) {
+        e.preventDefault(); // Ngăn form tự động reload trang
+        let isValid = true;
+        
+        const name = document.getElementById('fullname').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+
+        // Regex bắt lỗi tên (Không chứa số và ký tự đặc biệt)
+        const nameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!nameRegex.test(name) || name.trim() === "") {
+            document.getElementById('err-name').style.display = 'block';
+            isValid = false;
+        } else { document.getElementById('err-name').style.display = 'none'; }
+
+        // Regex bắt lỗi SDT (Đúng 10 số)
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!phoneRegex.test(phone)) {
+            document.getElementById('err-phone').style.display = 'block';
+            isValid = false;
+        } else { document.getElementById('err-phone').style.display = 'none'; }
+
+        if (address.trim() === "") {
+            document.getElementById('err-address').style.display = 'block';
+            isValid = false;
+        } else { document.getElementById('err-address').style.display = 'none'; }
+
+        if (isValid) {
+            alert("Đặt hàng thành công! Herbario sẽ liên hệ với bạn trong thời gian sớm nhất.");
+            // Nơi đây coder sẽ viết API gửi data về Google Sheet hoặc CRM
+        }
+        return false;
+    }
+
+    // 2. Logic hiện Sticky Bottom Bar khi người dùng cuộn qua phần Hero trên Mobile
+    window.addEventListener('scroll', function() {
+        const stickyBar = document.getElementById('stickyBar');
+        // Hiện thanh dán đáy khi cuộn xuống 500px
+        if (window.scrollY > 500) {
+            stickyBar.classList.add('show');
+        } else {
+            stickyBar.classList.remove('show');
+        }
+    });
+</script>

@@ -1,0 +1,145 @@
+<style>
+    .hero-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 80px 5% 40px; /* Căn lề tránh header bị đè */
+        background-color: var(--bg-cream); /* Trắng Kem Thảo Mộc */
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .hero-content {
+        flex: 1;
+        min-width: 300px;
+        padding-right: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 2;
+    }
+
+    .badge-vegan {
+        display: inline-block;
+        background-color: var(--action-orange);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        align-self: flex-start;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        color: var(--text-brown);
+    }
+
+    /* Hiệu ứng Text Highlight bằng dải màu xanh nhạt */
+    .highlight-text {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+    }
+    .highlight-text::after {
+        content: '';
+        position: absolute;
+        bottom: 5px;
+        left: 0;
+        width: 100%;
+        height: 30%;
+        background-color: rgba(42, 90, 59, 0.2); /* Xanh vỏ bưởi trong suốt */
+        z-index: -1;
+        animation: highlightSwipe 1s ease-in-out forwards;
+    }
+
+    @keyframes highlightSwipe {
+        0% { width: 0; }
+        100% { width: 100%; }
+    }
+
+    .hero-desc {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: #555;
+    }
+
+    .hero-visual {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Hiệu ứng lơ lửng chống lại trọng lực */
+    .product-3d {
+        max-width: 80%;
+        animation: float 4s ease-in-out infinite;
+        z-index: 2;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Hiệu ứng rung nhẹ cho nút CTA */
+    .btn-pulse {
+        animation: pulse 5s infinite;
+        align-self: flex-start;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        5% { transform: scale(1.05); }
+        10% { transform: scale(1); }
+        100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+        .hero-container { flex-direction: column; text-align: center; }
+        .hero-content { padding-right: 0; align-items: center; }
+        .badge-vegan, .btn-pulse { align-self: center; }
+        .hero-title { font-size: 2.2rem; }
+    }
+</style>
+
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="badge-vegan">✨ Thuần Chay 100% - Mỹ Phẩm Việt Nam</div>
+            <h1 class="hero-title">
+                Hồi Sinh Nang Tóc Từ Tinh Túy Dân Gian – <span class="highlight-text">Giảm Gãy Rụng</span>, Tái Tạo Mái Tóc Suôn Mượt Nguyên Bản
+            </h1>
+            <p class="hero-desc">
+                Công thức đột phá kết hợp tinh dầu vỏ bưởi truyền thống, chiết xuất bồ kết đậm đặc cùng hoạt chất sinh học Xylitol đa tầng và tảo nâu Pelvetia Canaliculata. Thẩm thấu tức thì, nuôi dưỡng da đầu mà không gây bết dính.
+            </p>
+            <button class="btn-primary btn-pulse" onclick="scrollToIngredients()">KHÁM PHÁ CÔNG THỨC</button>
+        </div>
+
+        <div class="hero-visual">
+            <img src="https://via.placeholder.com/400x600.png?text=Chai+Xit+3D+Render" alt="Nước xịt dưỡng tóc Herbario 100ml" class="product-3d">
+            </div>
+    </div>
+</section>
+
+<script>
+    function scrollToIngredients() {
+        // Hàm cuộn mượt xuống phần Thành phần khoa học
+        console.log("Cuộn xuống khám phá công thức...");
+    }
+</script>

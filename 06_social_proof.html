@@ -1,0 +1,175 @@
+<style>
+    .proof-section {
+        padding: 60px 0;
+        background-color: var(--bg-cream);
+        overflow: hidden;
+    }
+
+    .proof-title {
+        text-align: center;
+        font-size: 2rem;
+        color: var(--brand-green);
+        margin-bottom: 40px;
+        padding: 0 5%;
+    }
+
+    /* Hiệu ứng trượt ngang vô tận (Marquee) cho Review */
+    .marquee-container {
+        display: flex;
+        width: 200%;
+        animation: scrollMarquee 30s linear infinite;
+        margin-bottom: 60px;
+    }
+
+    .marquee-container:hover {
+        animation-play-state: paused; /* Dừng khi di chuột vào */
+    }
+
+    @keyframes scrollMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .review-card {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        width: 300px;
+        margin: 0 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        flex-shrink: 0;
+    }
+
+    .stars { color: var(--action-orange); margin-bottom: 10px; }
+    .review-text { font-size: 0.95rem; margin-bottom: 15px; font-style: italic; }
+    .reviewer-name { font-weight: bold; color: var(--brand-green); font-size: 0.9rem; }
+
+    /* Khu vực Video Modal & Badges */
+    .media-trust-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 5%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .video-thumbnail {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .video-thumbnail img { width: 100%; display: block; }
+    
+    .play-btn {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px; height: 60px;
+        background: rgba(255,255,255,0.9);
+        border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        color: var(--brand-green);
+        font-size: 24px;
+    }
+
+    .trust-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .badge-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 120px;
+    }
+
+    .badge-icon {
+        width: 50px; height: 50px;
+        border: 2px solid var(--brand-green);
+        border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        margin-bottom: 10px;
+        color: var(--brand-green);
+        font-weight: bold;
+    }
+    
+    .badge-text { font-size: 0.85rem; font-weight: 600; color: var(--text-brown); }
+
+</style>
+
+<section class="proof-section">
+    <h2 class="proof-title">Hơn 10.000+ Mái Tóc Đã Được Hồi Sinh</h2>
+
+    <div class="marquee-container">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Tóc mình xài hóa chất uốn nhuộm nhiều nên rụng kinh khủng. Xịt em này hơn 1 tháng thấy tóc con lởm chởm mọc lên, mùi bưởi thơm cực kỳ dễ chịu."</p>
+            <p class="reviewer-name">- Nguyễn Lan Anh</p>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Sợ nhất xịt dưỡng bị bết tóc mà chai này thấm siêu nhanh. Xịt xong massage nhẹ da đầu mát rượi, không hề bị rít tóc tí nào."</p>
+            <p class="reviewer-name">- Trần Ngọc My</p>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Dùng kết hợp với combo gội xả bồ kết luôn. Tóc suôn mượt, giảm rụng rõ rệt. Rất ủng hộ hàng Việt Nam thuần chay chất lượng thế này."</p>
+            <p class="reviewer-name">- Lê Hữu Phúc</p>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Tóc mình xài hóa chất uốn nhuộm nhiều nên rụng kinh khủng. Xịt em này hơn 1 tháng thấy tóc con lởm chởm mọc lên, mùi bưởi thơm cực kỳ dễ chịu."</p>
+            <p class="reviewer-name">- Nguyễn Lan Anh</p>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Sợ nhất xịt dưỡng bị bết tóc mà chai này thấm siêu nhanh. Xịt xong massage nhẹ da đầu mát rượi, không hề bị rít tóc tí nào."</p>
+            <p class="reviewer-name">- Trần Ngọc My</p>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Dùng kết hợp với combo gội xả bồ kết luôn. Tóc suôn mượt, giảm rụng rõ rệt. Rất ủng hộ hàng Việt Nam thuần chay chất lượng thế này."</p>
+            <p class="reviewer-name">- Lê Hữu Phúc</p>
+        </div>
+    </div>
+
+    <div class="media-trust-container">
+        <div class="video-thumbnail" onclick="alert('Tính năng mở Video Popup sẽ được thêm sau')">
+            <img src="https://via.placeholder.com/300x533.png?text=Video+Huong+Dan" alt="Video hướng dẫn xịt dưỡng tóc">
+            <div class="play-btn">▶</div>
+        </div>
+
+        <div class="trust-badges">
+            <div class="badge-item">
+                <div class="badge-icon">🌱</div>
+                <div class="badge-text">100% Thuần Chay</div>
+            </div>
+            <div class="badge-item">
+                <div class="badge-icon">🐰</div>
+                <div class="badge-text">Không Thử Nghiệm Trên Động Vật</div>
+            </div>
+            <div class="badge-item">
+                <div class="badge-icon">🚫</div>
+                <div class="badge-text">Không Paraben & Phthalate</div>
+            </div>
+            <div class="badge-item">
+                <div class="badge-icon">🛡️</div>
+                <div class="badge-text">An Toàn Cho Da Đầu Nhạy Cảm</div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbario - Nước Xịt Dưỡng Tóc Vỏ Bưởi Bồ Kết Thuần Chay</title>
+    <meta name="description" content="Khám phá công thức hồi sinh nang tóc từ tinh dầu vỏ bưởi và bồ kết. Sản phẩm thuần chay 100%, giảm gãy rụng, không bết dính.">
+    <link rel="stylesheet" href="style.css">
+    
+    </head>
+<body>
+
+    <div id="app">
+        <div id="module-header"></div>
+        <div id="module-hero"></div>
+        <div id="module-problem"></div>
+        <div id="module-science"></div>
+        <div id="module-desire"></div>
+        <div id="module-proof"></div>
+        <div id="module-pricing"></div>
+        <div id="module-checkout"></div>
+        <div id="module-footer"></div>
+    </div>
+
+    <script>
+        // Hàm tải file HTML con và nhét vào thẻ div tương ứng
+        async function loadModule(id, file) {
+            try {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`Không tìm thấy ${file}`);
+                const html = await response.text();
+                
+                const container = document.getElementById(id);
+                container.innerHTML = html;
+
+                // Thực thi lại các thẻ <script> nằm bên trong các file HTML con
+                const scripts = container.querySelectorAll('script');
+                scripts.forEach(oldScript => {
+                    const newScript = document.createElement('script');
+                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+
+            } catch (error) {
+                console.error('Lỗi khi tải module:', error);
+            }
+        }
+
+        // Thực thi việc tải lần lượt 9 file từ trên xuống dưới
+        document.addEventListener("DOMContentLoaded", () => {
+            loadModule('module-header', '01_header_nav.html');
+            loadModule('module-hero', '02_hero_attention.html');
+            loadModule('module-problem', '03_problem_agitation.html');
+            loadModule('module-science', '04_ingredient_science.html');
+            loadModule('module-desire', '05_benefits_desire.html');
+            loadModule('module-proof', '06_social_proof.html');
+            loadModule('module-pricing', '07_pricing_action.html');
+            loadModule('module-checkout', '08_checkout_form.html');
+            loadModule('module-footer', '09_footer_legal.html');
+        });
+    </script>
+</body>
+</html>

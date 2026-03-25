@@ -1,0 +1,53 @@
+/* Tên file: style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  /* Hệ thống màu sắc Herbario */
+  --bg-cream: #F4F1EA; /* Trắng Kem Thảo Mộc - Gợi cảm giác mộc mạc, giấy bồi tiêu bản */
+  --text-brown: #2B2520; /* Nâu Tro Bồ Kết - Thân thiện, truyền thống, dễ đọc */
+  --brand-green: #2A5A3B; /* Xanh Vỏ Bưởi Sâu - Nhận diện cốt lõi, thuần chay */
+  --action-orange: #D58936; /* Cam Tinh Dầu - Nút CTA, thu hút thị giác */
+
+  /* Hệ thống Phông chữ */
+  --font-heading: 'Playfair Display', serif; /* Sang trọng, cổ điển cho tiêu đề */
+  --font-body: 'Inter', sans-serif; /* Tối ưu đọc trên di động cho mô tả */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cream);
+  color: var(--text-brown);
+  line-height: 1.6;
+  /* Thêm background pattern mờ nhẹ mô phỏng giấy nhám/vải linen theo xu hướng organic nếu cần */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--brand-green);
+  font-weight: 600;
+}
+
+/* Các lớp tiện ích (Utility classes) */
+.btn-primary {
+  background-color: var(--action-orange);
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 50px; /* Đường cong mềm mại tự nhiên */
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(213, 137, 54, 0.3);
+}
